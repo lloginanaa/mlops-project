@@ -1,0 +1,13 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY docker/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src/ src/
+
+# model.pkl пишем сюда, к этой папке в compose подключен volume
+ENV ARTIFACTS_DIR=/artifacts
+
+CMD ["python", "-m", "src.train"]
