@@ -1,0 +1,25 @@
+# окружения
+.venv/
+venv/
+env/
+
+# кэш Python и Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# секреты: никогда не коммитим
+.env
+secretkeys.py
+*.pem
+
+# артефакты и временные файлы
+*.pkl
+artifacts/
+mlruns/
+mlartifacts/
+*.log
+.DS_Store
+.idea/
+.vscode/
