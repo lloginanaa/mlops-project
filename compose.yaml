@@ -1,0 +1,11 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.train
+    env_file: .env  # ключи s3 берутся из .env, его нет в git
+    volumes:
+      - model-data:/artifacts
+
+volumes:
+  model-data:
