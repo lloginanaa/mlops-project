@@ -12,9 +12,14 @@
 
 - `notebooks/01_training.ipynb` - чтение из s3, обучение, метрики
 - `notebooks/02_pipeline.ipynb` - sklearn Pipeline, сохранение model.pkl
+- `notebooks/03_mlflow.ipynb` - два запуска в mlflow и их сравнение
 - `src/` - чтение данных, pipeline, скрипт обучения, api
 - `docker/` - Dockerfile для обучения и для api
 - `compose.yaml` - train + api с общим volume для модели
+- `tests/` - pytest (без s3 и docker)
+- `.github/workflows/tests.yml` - запуск тестов при push и pull request
+- `app.py` - streamlit, сравнение базовой и новой выборки
+- `data/*_predictions.csv` - предсказания модели: base на test, new на клиентах с tenure < 12
 
 ## переменные s3
 
@@ -23,7 +28,12 @@
 
 ## запуск
 
-ноутбуки: `pip install -r requirements.txt`, потом 01 и 02 по порядку (python 3.12)
+ноутбуки: `pip install -r requirements.txt`, потом 01, 02, 03 по порядку (python 3.12).
+mlflow пишет запуски локально в `mlruns/`
+
+тесты: `pytest`
+
+streamlit: `streamlit run app.py`, загрузить `data/base_predictions.csv` и `data/new_predictions.csv`
 
 docker (обучение, потом api):
 
